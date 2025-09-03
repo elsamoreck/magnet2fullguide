@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 17-Step Attraction Framework - Complete Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-red: #DC2626;
+            --dark-red: #991B1B;
+            --light-red: #EF4444;
+            --dark-gray: #111827;
+            --medium-gray: #374151;
+            --light-gray: #6B7280;
+            --bg-gray: #F9FAFB;
+            --border-gray: #E5E7EB;
+            --white: #FFFFFF;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background: var(--bg-gray);
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--border-gray);
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-red), var(--light-red));
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        /* Framework Navigation */
+        .framework-nav {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 10px;
+            padding: 20px 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 200px;
+            z-index: 999;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .framework-nav:hover {
+            opacity: 1;
+        }
+        
+        .nav-title {
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+        
+        .nav-item {
+            padding: 6px 0;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            font-size: 0.85em;
+            border-bottom: 1px solid var(--border-gray);
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-item:hover {
+            color: var(--primary-red);
+        }
+        
+        .nav-item.active {
+            color: var(--primary-red);
+            font-weight: 600;
+        }
+        
+        .step-number {
+            background: var(--primary-red);
+            color: var(--white);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            font-weight: 600;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+        
+        .nav-item.active .step-number {
+            background: var(--dark-red);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--medium-gray) 100%);
+            color: var(--white);
+            padding: 100px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='40' cy='40' r='2'/%3E%3C/g%3E%3C/svg%3E") repeat;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-badge {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero h1 {
+            font-size: 4.5em;
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.6em;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.4;
+        }
+        
+        .framework-preview {
+            background: rgba(220, 38, 38, 0.15);
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            font-style: italic;
+            font-size: 1.3em;
+            font-weight: 500;
+        }
+        
+        /* Content */
+        .content {
+            padding: 80px 40px;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+            font-size: 3em;
+            font-weight: 800;
+            color: var(--dark-gray);
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+        
+        .section-intro {
+            font-size: 1.3em;
+            color: var(--light-gray);
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        /* Step Cards */
+        .step-card {
+            background: var(--white);
+            border: 2px solid var(--border-gray);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-red), var(--light-red));
+        }
+        
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: var(--primary-red);
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .step-number-large {
+            background: var(--primary-red);
+            color: var(--white);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.8em;
+            margin-right: 25px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--dark-gray);
+            line-height: 1.2;
+        }
+        
+        .step-subtitle {
+            font-size: 1.2em;
+            color: var(--light-gray);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .step-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--medium-gray);
+            margin-bottom: 30px;
+        }
+        
+        /* Implementation Boxes */
+        .implementation-box {
+            background: var(--bg-gray);
+            border-left: 5px solid var(--primary-red);
+            padding: 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 30px 0;
+        }
+        
+        .implementation-label {
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+        
+        .implementation-text {
+            color: var(--medium-gray);
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        /* Example Boxes */
+        .example-section {
+            margin: 40px 0;
+        }
+        
+        .example-box {
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            color: #059669;
+        }
+        
+        .example-box::before {
+            content: '✓ EXAMPLE:';
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border: 2px solid #fecaca;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            color: var(--dark-red);
+        }
+        
+        .warning-box::before {
+            content: '⚠️ AVOID:';
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Key Insights */
+        .key-insight {
+            background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+            color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 50px 0;
+            text-align: center;
+        }
+        
+        .key-insight h3 {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .key-insight p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        /* Phase Dividers */
+        .phase-divider {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 40px;
+            text-align: center;
+            margin: 60px 0;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .phase-divider h2 {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--primary-red);
+        }
+        
+        .phase-divider p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+        
+        /* Final Summary */
+        .framework-summary {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 80px 40px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+            text-align: left;
+        }
+        
+        .summary-phase {
+            background: rgba(220, 38, 38, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        
+        .summary-phase h4 {
+            color: var(--primary-red);
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .summary-steps {
+            font-size: 0.95em;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 1200px) {
+            .framework-nav {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 40px 25px;
+            }
+            
+            .hero {
+                padding: 80px 25px;
+            }
+            
+            .hero h1 {
+                font-size: 3.2em;
+            }
+            
+            .step-card {
+                padding: 35px 25px;
+            }
+            
+            .step-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number-large {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .framework-summary {
+                padding: 60px 25px;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Framework Navigation -->
+    <div class="framework-nav">
+        <div class="nav-title">17-Step Framework</div>
+        <div class="nav-item" data-target="step1"><div class="step-number">1</div>Inner Foundation</div>
+        <div class="nav-item" data-target="step2"><div class="step-number">2</div>Physical Presence</div>
+        <div class="nav-item" data-target="step3"><div class="step-number">3</div>Style Mastery</div>
+        <div class="nav-item" data-target="step4"><div class="step-number">4</div>Body Language</div>
+        <div class="nav-item" data-target="step5"><div class="step-number">5</div>Voice Tonality</div>
+        <div class="nav-item" data-target="step6"><div class="step-number">6</div>Eye Contact</div>
+        <div class="nav-item" data-target="step7"><div class="step-number">7</div>Observation Skills</div>
+        <div class="nav-item" data-target="step8"><div class="step-number">8</div>Conversation Flow</div>
+        <div class="nav-item" data-target="step9"><div class="step-number">9</div>Name Psychology</div>
+        <div class="nav-item" data-target="step10"><div class="step-number">10</div>Active Listening</div>
+        <div class="nav-item" data-target="step11"><div class="step-number">11</div>Storytelling</div>
+        <div class="nav-item" data-target="step12"><div class="step-number">12</div>Emotional Intelligence</div>
+        <div class="nav-item" data-target="step13"><div class="step-number">13</div>Strategic Scarcity</div>
+        <div class="nav-item" data-target="step14"><div class="step-number">14</div>Exit Strategy</div>
+        <div class="nav-item" data-target="step15"><div class="step-number">15</div>Peak Endings</div>
+        <div class="nav-item" data-target="step16"><div class="step-number">16</div>Follow-up Mastery</div>
+        <div class="nav-item" data-target="step17"><div class="step-number">17</div>Relationship Building</div>
+    </div>
+    
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero" id="introduction">
+            <div class="hero-content">
+                <div class="hero-badge">Complete Attraction System</div>
+                <h1>The 17-Step Framework</h1>
+                <p class="hero-subtitle">The complete system that teaches you how to draw women to YOU</p>
+                <div class="framework-preview">
+                    From building unshakeable confidence to creating lasting attraction - this is the only framework you'll ever need.
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Introduction -->
+            <div class="section">
+                <h2 class="section-title">The Complete Attraction Framework</h2>
+                <p class="section-intro">
+                    This 17-step framework is organized into four distinct phases that build upon each other. Master each phase to transform from someone who chases to someone who attracts naturally and effortlessly.
+                </p>
+                
+                <div class="key-insight">
+                    <h3>The Core Philosophy</h3>
+                    <p>Attraction isn't about tricks or manipulation - it's about becoming the most authentic, confident version of yourself and learning how to connect with others genuinely.</p>
+                </div>
+            </div>
+            
+            <!-- PHASE 1: FOUNDATION -->
+            <div class="phase-divider">
+                <h2>PHASE 1: FOUNDATION</h2>
+                <p>Building the inner and outer fundamentals that make attraction inevitable</p>
+            </div>
+            
+            <!-- Step 1 -->
+            <div class="step-card" id="step1">
+                <div class="step-header">
+                    <div class="step-number-large">1</div>
+                    <div>
+                        <h2 class="step-title">Inner Foundation</h2>
+                        <p class="step-subtitle">Developing unshakeable self-worth and confidence</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Everything starts from within. Before you can attract others, you must first become someone worth being attracted to. This isn't about fake confidence or arrogance - it's about genuine self-worth that radiates from your core.</p>
+                    
+                    <p><strong>True confidence comes from knowing your value regardless of external validation.</strong> When you stop seeking approval and start living from your authentic self, women sense this immediately.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Daily Practice</div>
+                    <div class="implementation-text">
+                        • Write down 3 things you accomplished each day<br>
+                        • Practice positive self-talk - speak to yourself like your best friend<br>
+                        • Set and achieve small goals to build confidence momentum<br>
+                        • Identify and challenge limiting beliefs about yourself
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    Instead of thinking "I hope she likes me," shift to "I wonder if we're compatible." This reframes the interaction from seeking approval to mutual discovery.
+                </div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="step-card" id="step2">
+                <div class="step-header">
+                    <div class="step-number-large">2</div>
+                    <div>
+                        <h2 class="step-title">Physical Presence</h2>
+                        <p class="step-subtitle">Optimizing your health and energy for maximum attractiveness</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Your physical presence communicates volumes before you even speak. This isn't about being the most attractive person in the room - it's about being the most vibrant, healthy version of yourself.</p>
+                    
+                    <p><strong>Women are attracted to vitality and energy.</strong> When you take care of your physical health, it shows in your posture, skin, energy levels, and overall presence.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Health Optimization</div>
+                    <div class="implementation-text">
+                        • Exercise 3-4 times per week (strength training + cardio)<br>
+                        • Maintain good posture throughout the day<br>
+                        • Get 7-8 hours of quality sleep nightly<br>
+                        • Stay hydrated and eat nutrient-dense foods<br>
+                        • Practice good oral hygiene and grooming
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    A man who walks with purpose, stands tall, and has vibrant energy immediately commands attention - regardless of his physical features.
+                </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="step-card" id="step3">
+                <div class="step-header">
+                    <div class="step-number-large">3</div>
+                    <div>
+                        <h2 class="step-title">Style Mastery</h2>
+                        <p class="step-subtitle">Dressing with intention to communicate your worth</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Your style is your first conversation. It tells the world how much you value yourself and sets the frame for every interaction. This isn't about expensive clothes - it's about intentionality and fit.</p>
+                    
+                    <p><strong>Well-fitted basics beat expensive designer pieces every time.</strong> Focus on clothes that fit your body perfectly and make you feel confident and authentic.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Style Essentials</div>
+                    <div class="implementation-text">
+                        • Get properly fitted for all clothing items<br>
+                        • Invest in quality basics: well-fitted jeans, shirts, shoes<br>
+                        • Choose colors that complement your skin tone<br>
+                        • Keep clothes clean, pressed, and in good condition<br>
+                        • Develop a signature style that reflects your personality
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    Don't try to be someone you're not through clothing. Authentic style that matches your personality is far more attractive than copying someone else's look.
+                </div>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="step-card" id="step4">
+                <div class="step-header">
+                    <div class="step-number-large">4</div>
+                    <div>
+                        <h2 class="step-title">Body Language Mastery</h2>
+                        <p class="step-subtitle">Communicating confidence through non-verbal cues</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Your body language accounts for 55% of all communication. It's the silent language that either attracts or repels before you even speak. Confident body language makes you magnetic.</p>
+                    
+                    <p><strong>Open, relaxed posture signals confidence and approachability.</strong> Your body should communicate that you're comfortable in your own skin and secure in any environment.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Confident Body Language</div>
+                    <div class="implementation-text">
+                        • Stand tall with shoulders back and chest open<br>
+                        • Keep arms uncrossed and hands visible<br>
+                        • Take up appropriate space - don't shrink or expand excessively<br>
+                        • Move with purpose and intentionality<br>
+                        • Face people directly when talking to them
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    A confident man enters a room, makes eye contact, stands tall, and moves with purpose. His body language alone makes people curious about him.
+                </div>
+            </div>
+            
+            <!-- Step 5 -->
+            <div class="step-card" id="step5">
+                <div class="step-header">
+                    <div class="step-number-large">5</div>
+                    <div>
+                        <h2 class="step-title">Voice Tonality</h2>
+                        <p class="step-subtitle">Using your voice to command attention and respect</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Your voice carries more power than your words. Tonality conveys confidence, emotion, and intent. A strong, clear voice commands respect and draws people in naturally.</p>
+                    
+                    <p><strong>Speak from your chest, not your throat.</strong> A deeper, resonant voice projects authority and confidence while creating a sense of calm and security.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Voice Development</div>
+                    <div class="implementation-text">
+                        • Practice deep breathing to support your voice<br>
+                        • Speak slowly and clearly - don't rush your words<br>
+                        • Use pauses effectively for emphasis and impact<br>
+                        • Project your voice without shouting<br>
+                        • Record yourself to identify areas for improvement
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    Avoid uptalk (ending statements like questions) or speaking too quietly. Both signal uncertainty and low confidence.
+                </div>
+            </div>
+            
+            <!-- PHASE 2: CONNECTION -->
+            <div class="phase-divider">
+                <h2>PHASE 2: CONNECTION</h2>
+                <p>Mastering the art of initial contact and meaningful interaction</p>
+            </div>
+            
+            <!-- Step 6 -->
+            <div class="step-card" id="step6">
+                <div class="step-header">
+                    <div class="step-number-large">6</div>
+                    <div>
+                        <h2 class="step-title">Eye Contact Mastery</h2>
+                        <p class="step-subtitle">Creating instant connection through powerful eye contact</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Eye contact is the fastest way to create connection and demonstrate confidence. It shows you're present, engaged, and unafraid to be seen. Proper eye contact can create instant attraction.</p>
+                    
+                    <p><strong>Confident eye contact is steady but not staring.</strong> It's about being present with someone, not trying to intimidate or overwhelm them.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Eye Contact Technique</div>
+                    <div class="implementation-text">
+                        • Maintain eye contact for 3-5 seconds at a time<br>
+                        • Look away naturally, then return to their eyes<br>
+                        • Focus on one eye at a time to avoid appearing cross-eyed<br>
+                        • Use the triangle technique: eyes to mouth and back<br>
+                        • Practice with yourself in the mirror daily
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    When approaching someone new, make eye contact from across the room, smile slightly, then approach with continued confident eye contact.
+                </div>
+            </div>
+            
+            <!-- Step 7 -->
+            <div class="step-card" id="step7">
+                <div class="step-header">
+                    <div class="step-number-large">7</div>
+                    <div>
+                        <h2 class="step-title">Advanced Observation Skills</h2>
+                        <p class="step-subtitle">Reading people and situations for perfect conversation starters</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Observation skills allow you to start conversations based on reality rather than generic lines. When you notice and comment on something genuine, you immediately stand out from everyone else.</p>
+                    
+                    <p><strong>Observations show emotional intelligence and genuine interest.</strong> They demonstrate that you're actually paying attention to her as a person, not just approaching randomly.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">What to Observe</div>
+                    <div class="implementation-text">
+                        • Micro-expressions and emotional states<br>
+                        • Body language and energy levels<br>
+                        • Environmental context and situational cues<br>
+                        • Personal style and unique accessories<br>
+                        • Social dynamics and group interactions
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    "You look like you're plotting your escape from this party" is far more engaging than "You look beautiful" because it's specific and observational.
+                </div>
+            </div>
+            
+            <!-- Step 8 -->
+            <div class="step-card" id="step8">
+                <div class="step-header">
+                    <div class="step-number-large">8</div>
+                    <div>
+                        <h2 class="step-title">Conversation Flow Mastery</h2>
+                        <p class="step-subtitle">Creating smooth, engaging dialogue that feels natural</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Great conversations flow like water - smooth, natural, and effortless. This isn't about having perfect responses ready; it's about being genuinely curious and allowing conversations to develop organically.</p>
+                    
+                    <p><strong>Follow the thread of interest.</strong> When someone shares something they're passionate about, dive deeper into that topic rather than jumping to something new.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Flow Techniques</div>
+                    <div class="implementation-text">
+                        • Use "tell me more about..." to encourage elaboration<br>
+                        • Ask follow-up questions based on what they just said<br>
+                        • Share related personal experiences to build connection<br>
+                        • Use emotional reflection: "That sounds exciting/challenging"<br>
+                        • Avoid interview-mode with rapid-fire questions
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    Her: "I just got back from a yoga retreat in Bali."<br>
+                    You: "That sounds incredible. What drew you to Bali specifically? Was it your first time doing something like that?"
+                </div>
+            </div>
+            
+            <!-- Step 9 -->
+            <div class="step-card" id="step9">
+                <div class="step-header">
+                    <div class="step-number-large">9</div>
+                    <div>
+                        <h2 class="step-title">Name Psychology Mastery</h2>
+                        <p class="step-subtitle">Using the power of names to create instant rapport</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>A person's name is the sweetest sound to them in any language. Using someone's name correctly and consistently creates neurological pleasure and establishes immediate familiarity and trust.</p>
+                    
+                    <p><strong>Names create psychological ownership.</strong> When you use her name, it activates the same pleasure centers as physical touch, creating intimacy without being invasive.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Name Usage Strategy</div>
+                    <div class="implementation-text">
+                        • Get her name within the first 30 seconds<br>
+                        • Repeat it immediately to lock it in memory<br>
+                        • Use it 2-3 times naturally during conversation<br>
+                        • End conversations with her name<br>
+                        • Remember it for future interactions
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    Don't overuse names - it should feel natural, not forced. Quality over quantity when it comes to name usage.
+                </div>
+            </div>
+            
+            <!-- Step 10 -->
+            <div class="step-card" id="step10">
+                <div class="step-header">
+                    <div class="step-number-large">10</div>
+                    <div>
+                        <h2 class="step-title">Active Listening Excellence</h2>
+                        <p class="step-subtitle">Making others feel heard and truly understood</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Most people listen to respond, not to understand. Active listening makes you incredibly rare and attractive because you make others feel truly heard and valued.</p>
+                    
+                    <p><strong>Listening is a superpower in a world of distraction.</strong> When you give someone your complete attention, they feel special and want to be around you more.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Active Listening Techniques</div>
+                    <div class="implementation-text">
+                        • Put away your phone and eliminate distractions<br>
+                        • Use verbal confirmations: "mm-hmm," "I see," "right"<br>
+                        • Mirror their emotions in your responses<br>
+                        • Summarize what they said to show understanding<br>
+                        • Ask clarifying questions to go deeper
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    Her: "Work has been really stressful lately."<br>
+                    You: "That sounds overwhelming. What's been the most challenging part for you?"
+                </div>
+            </div>
+            
+            <!-- Step 11 -->
+            <div class="step-card" id="step11">
+                <div class="step-header">
+                    <div class="step-number-large">11</div>
+                    <div>
+                        <h2 class="step-title">Compelling Storytelling</h2>
+                        <p class="step-subtitle">Sharing experiences that captivate and connect</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Stories create emotional connection better than facts or statements. A well-told story transports the listener and makes them feel like they're experiencing it with you.</p>
+                    
+                    <p><strong>Stories reveal your character, values, and personality.</strong> They show who you are rather than telling, which is far more powerful and memorable.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Story Structure</div>
+                    <div class="implementation-text">
+                        • Set the scene with specific details<br>
+                        • Build tension or challenge<br>
+                        • Include emotional elements<br>
+                        • Have a clear resolution or lesson<br>
+                        • Connect it to the current conversation
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    Instead of "I like traveling," tell a story: "Last year in Tokyo, I got completely lost and ended up in this tiny ramen shop where nobody spoke English. The owner could see I was confused, so he just started bringing me different dishes to try..."
+                </div>
+            </div>
+            
+            <!-- PHASE 3: ATTRACTION -->
+            <div class="phase-divider">
+                <h2>PHASE 3: ATTRACTION</h2>
+                <p>Building genuine attraction through emotional intelligence and strategic behavior</p>
+            </div>
+            
+            <!-- Step 12 -->
+            <div class="step-card" id="step12">
+                <div class="step-header">
+                    <div class="step-number-large">12</div>
+                    <div>
+                        <h2 class="step-title">Emotional Intelligence</h2>
+                        <p class="step-subtitle">Understanding and responding to emotional cues</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Emotional intelligence is the ability to read, understand, and respond appropriately to emotions - both your own and others'. This skill makes you incredibly attractive because you can connect on a deeper level.</p>
+                    
+                    <p><strong>Women are drawn to men who understand emotions.</strong> When you can recognize her emotional state and respond appropriately, you create safety and connection.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">EQ Development</div>
+                    <div class="implementation-text">
+                        • Practice identifying emotions in yourself first<br>
+                        • Pay attention to micro-expressions and tone changes<br>
+                        • Validate emotions before trying to solve problems<br>
+                        • Match and gradually lead emotional states<br>
+                        • Learn to stay calm in emotional situations
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    When she seems upset, don't immediately try to fix it. First acknowledge: "You seem frustrated about this. That must be really difficult to deal with."
+                </div>
+            </div>
+            
+            <!-- Step 13 -->
+            <div class="step-card" id="step13">
+                <div class="step-header">
+                    <div class="step-number-large">13</div>
+                    <div>
+                        <h2 class="step-title">Strategic Scarcity</h2>
+                        <p class="step-subtitle">Becoming rare and valuable in her perception</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Scarcity creates value. When you're always available and eager, you become common. When you have boundaries and other priorities, you become rare and desirable.</p>
+                    
+                    <p><strong>This isn't about playing games or being manipulative.</strong> It's about having a full, rich life that doesn't revolve around any one person's approval or attention.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Healthy Scarcity</div>
+                    <div class="implementation-text">
+                        • Maintain your own interests and friendships<br>
+                        • Don't always be immediately available<br>
+                        • Have goals and pursuits that matter to you<br>
+                        • Set boundaries and stick to them<br>
+                        • Quality time over quantity time
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    Scarcity should come from having a genuinely full life, not from artificially withholding your attention to manipulate someone.
+                </div>
+            </div>
+            
+            <!-- Step 14 -->
+            <div class="step-card" id="step14">
+                <div class="step-header">
+                    <div class="step-number-large">14</div>
+                    <div>
+                        <h2 class="step-title">Exit Strategy Mastery</h2>
+                        <p class="step-subtitle">Always having a graceful way to end interactions</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>Having an exit strategy removes pressure from both parties and demonstrates that you have a life and priorities. It shows you're not desperately clinging to every interaction.</p>
+                    
+                    <p><strong>Exit strategies create comfort and respect.</strong> When someone knows you're not going to monopolize their time, they relax and engage more freely.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Perfect Exit Lines</div>
+                    <div class="implementation-text">
+                        • "I should get back to my friends, but..."<br>
+                        • "I have an early morning, but this has been great..."<br>
+                        • "I promised I'd only be gone for a few minutes..."<br>
+                        • "I don't want to keep you from your evening..."<br>
+                        • Always end with a positive note about the interaction
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    "Sarah, I should get back to my friends - they're probably wondering where I disappeared to. But this has been really enjoyable. I'd love to continue this conversation over coffee sometime."
+                </div>
+            </div>
+            
+            <!-- Step 15 -->
+            <div class="step-card" id="step15">
+                <div class="step-header">
+                    <div class="step-number-large">15</div>
+                    <div>
+                        <h2 class="step-title">Peak Ending Mastery</h2>
+                        <p class="step-subtitle">Leaving when the energy is highest for maximum impact</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>The peak-end rule states that people judge experiences based on how they felt at the peak and at the end. By leaving during a high point, you ensure she remembers the interaction positively.</p>
+                    
+                    <p><strong>Leave her wanting more, not relieved that you finally left.</strong> This creates anticipation and makes her look forward to seeing you again.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Peak Recognition</div>
+                    <div class="implementation-text">
+                        • Watch for genuine laughter or smiling<br>
+                        • Notice when she leans in or asks personal questions<br>
+                        • Look for extended eye contact or touching<br>
+                        • Pay attention to her energy level and engagement<br>
+                        • Trust your instincts about the interaction flow
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    Most men stay too long and kill the good energy. It's better to leave 10 minutes too early than 2 minutes too late.
+                </div>
+            </div>
+            
+            <!-- PHASE 4: DEVELOPMENT -->
+            <div class="phase-divider">
+                <h2>PHASE 4: DEVELOPMENT</h2>
+                <p>Building lasting connections and meaningful relationships</p>
+            </div>
+            
+            <!-- Step 16 -->
+            <div class="step-card" id="step16">
+                <div class="step-header">
+                    <div class="step-number-large">16</div>
+                    <div>
+                        <h2 class="step-title">Follow-Up Mastery</h2>
+                        <p class="step-subtitle">Maintaining momentum between interactions</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>The follow-up is where most men fail. They either wait too long, come on too strong, or send boring messages. Proper follow-up maintains the energy and moves things forward naturally.</p>
+                    
+                    <p><strong>Reference something specific from your conversation.</strong> This shows you were actually listening and creates immediate context and connection.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Follow-Up Strategy</div>
+                    <div class="implementation-text">
+                        • Contact within 24-48 hours of meeting<br>
+                        • Reference a specific conversation topic<br>
+                        • Make it about continuing the connection, not asking for a date immediately<br>
+                        • Be specific about next steps if suggesting a meetup<br>
+                        • Keep the same energy as your in-person interaction
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    "Hey Sarah, hope your presentation went well today. I was thinking about what you said about that photography project - I'd love to hear how it turns out. Want to grab coffee this weekend and you can tell me about it?"
+                </div>
+            </div>
+            
+            <!-- Step 17 -->
+            <div class="step-card" id="step17">
+                <div class="step-header">
+                    <div class="step-number-large">17</div>
+                    <div>
+                        <h2 class="step-title">Relationship Building</h2>
+                        <p class="step-subtitle">Creating lasting, meaningful connections</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <p>True attraction leads to genuine connection and meaningful relationships. This final step is about building something real and lasting based on mutual respect, shared values, and authentic compatibility.</p>
+                    
+                    <p><strong>Focus on compatibility, not just attraction.</strong> The goal isn't just to get someone interested - it's to find someone who's truly right for you and build something meaningful together.</p>
+                </div>
+                
+                <div class="implementation-box">
+                    <div class="implementation-label">Relationship Fundamentals</div>
+                    <div class="implementation-text">
+                        • Consistent, honest communication<br>
+                        • Shared values and life direction<br>
+                        • Mutual respect and support<br>
+                        • Maintained individual identity and interests<br>
+                        • Continuous growth and development together
+                    </div>
+                </div>
+                
+                <div class="key-insight">
+                    <h3>The Ultimate Goal</h3>
+                    <p>The 17-step framework isn't just about attracting women - it's about becoming the kind of man who naturally attracts high-quality people and builds meaningful relationships.</p>
+                </div>
+            </div>
+            
+            <!-- Integration Section -->
+            <div class="section" id="integration">
+                <h2 class="section-title">Framework Integration</h2>
+                <p class="section-intro">
+                    Each step builds upon the previous ones to create a complete system. Here's how they work together in real-world situations.
+                </p>
+                
+                <div class="step-card">
+                    <h3 style="font-size: 2em; margin-bottom: 30px; color: var(--primary-red);">The Complete Interaction Flow</h3>
+                    
+                    <div style="display: grid; gap: 25px; margin-top: 30px;">
+                        <div style="background: var(--bg-gray); padding: 25px; border-radius: 12px; border-left: 5px solid var(--primary-red);">
+                            <h4 style="color: var(--dark-gray); margin-bottom: 15px;">Before the Interaction (Steps 1-5)</h4>
+                            <p>Your foundation is solid - inner confidence, physical presence, style, body language, and voice are all optimized. You're ready for any social situation.</p>
+                        </div>
+                        
+                        <div style="background: var(--bg-gray); padding: 25px; border-radius: 12px; border-left: 5px solid var(--primary-red);">
+                            <h4 style="color: var(--dark-gray); margin-bottom: 15px;">Initial Contact (Steps 6-8)</h4>
+                            <p>You make confident eye contact, observe something specific about her or the situation, and start a natural conversation that flows smoothly.</p>
+                        </div>
+                        
+                        <div style="background: var(--bg-gray); padding: 25px; border-radius: 12px; border-left: 5px solid var(--primary-red);">
+                            <h4 style="color: var(--dark-gray); margin-bottom: 15px;">Building Connection (Steps 9-11)</h4>
+                            <p>You learn and use her name, listen actively to what she's sharing, and tell compelling stories that reveal your character and create emotional connection.</p>
+                        </div>
+                        
+                        <div style="background: var(--bg-gray); padding: 25px; border-radius: 12px; border-left: 5px solid var(--primary-red);">
+                            <h4 style="color: var(--dark-gray); margin-bottom: 15px;">Creating Attraction (Steps 12-15)</h4>
+                            <p>You demonstrate emotional intelligence, maintain healthy boundaries through scarcity, and exit at the perfect moment using your prepared strategy.</p>
+                        </div>
+                        
+                        <div style="background: var(--bg-gray); padding: 25px; border-radius: 12px; border-left: 5px solid var(--primary-red);">
+                            <h4 style="color: var(--dark-gray); margin-bottom: 15px;">Long-term Development (Steps 16-17)</h4>
+                            <p>You follow up appropriately to maintain momentum and focus on building a genuine relationship based on compatibility and mutual respect.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Practice Plan -->
+            <div class="section" id="practice">
+                <h2 class="section-title">Your 90-Day Mastery Plan</h2>
+                <p class="section-intro">
+                    Master this framework systematically over 90 days. Each month focuses on different phases of the system.
+                </p>
+                
+                <div style="display: grid; gap: 30px; margin-top: 40px;">
+                    <div class="step-card">
+                        <h3 style="color: var(--primary-red); margin-bottom: 20px;">Month 1: Foundation (Steps 1-5)</h3>
+                        <div class="implementation-text">
+                            <strong>Week 1:</strong> Inner foundation work - confidence building, goal setting, mindset development<br>
+                            <strong>Week 2:</strong> Physical optimization - exercise routine, grooming, health habits<br>
+                            <strong>Week 3:</strong> Style upgrade - wardrobe audit, proper fitting, signature style development<br>
+                            <strong>Week 4:</strong> Body language and voice practice - posture, presence, tonality work
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <h3 style="color: var(--primary-red); margin-bottom: 20px;">Month 2: Connection (Steps 6-11)</h3>
+                        <div class="implementation-text">
+                            <strong>Week 5-6:</strong> Eye contact and observation skills - practice in low-stakes environments<br>
+                            <strong>Week 7-8:</strong> Conversation mastery - flow, name usage, active listening, storytelling<br>
+                            <strong>Daily Practice:</strong> Use these skills with everyone you meet - not just romantic interests
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <h3 style="color: var(--primary-red); margin-bottom: 20px;">Month 3: Attraction & Development (Steps 12-17)</h3>
+                        <div class="implementation-text">
+                            <strong>Week 9-10:</strong> Emotional intelligence and strategic scarcity implementation<br>
+                            <strong>Week 11-12:</strong> Exit strategies, peak endings, follow-up, and relationship building<br>
+                            <strong>Integration:</strong> Combine all 17 steps into natural, effortless interactions
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Framework Summary -->
+        <div class="framework-summary" id="summary">
+            <h2 style="font-size: 3em; margin-bottom: 30px; font-weight: 800;">The Complete 17-Step Framework</h2>
+            <p style="font-size: 1.3em; margin-bottom: 50px; opacity: 0.9;">From foundation to lasting relationships - your complete roadmap to natural attraction</p>
+            
+            <div class="summary-grid">
+                <div class="summary-phase">
+                    <h4>Phase 1: Foundation</h4>
+                    <div class="summary-steps">
+                        1. Inner Foundation<br>
+                        2. Physical Presence<br>
+                        3. Style Mastery<br>
+                        4. Body Language<br>
+                        5. Voice Tonality
+                    </div>
+                </div>
+                
+                <div class="summary-phase">
+                    <h4>Phase 2: Connection</h4>
+                    <div class="summary-steps">
+                        6. Eye Contact<br>
+                        7. Observation Skills<br>
+                        8. Conversation Flow<br>
+                        9. Name Psychology<br>
+                        10. Active Listening<br>
+                        11. Storytelling
+                    </div>
+                </div>
+                
+                <div class="summary-phase">
+                    <h4>Phase 3: Attraction</h4>
+                    <div class="summary-steps">
+                        12. Emotional Intelligence<br>
+                        13. Strategic Scarcity<br>
+                        14. Exit Strategy<br>
+                        15. Peak Endings
+                    </div>
+                </div>
+                
+                <div class="summary-phase">
+                    <h4>Phase 4: Development</h4>
+                    <div class="summary-steps">
+                        16. Follow-Up Mastery<br>
+                        17. Relationship Building
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: rgba(220, 38, 38, 0.1); border: 2px solid rgba(220, 38, 38, 0.3); padding: 40px; border-radius: 15px; margin-top: 50px;">
+                <h3 style="font-size: 1.8em; margin-bottom: 20px;">Your Transformation Starts Now</h3>
+                <p style="margin-bottom: 20px; line-height: 1.6; font-size: 1.1em;">This framework has the power to completely transform how women respond to you. The key is consistent implementation - start with Phase 1 and build your way up to mastery.</p>
+                <p style="line-height: 1.6; font-size: 1.1em;"><strong>Remember:</strong> You're not trying to become someone else. You're becoming the most confident, attractive version of yourself. That person was always there - this framework just helps him emerge.</p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer style="background: var(--dark-gray); color: var(--white); padding: 60px 40px 40px; text-align: center; margin-top: 0;">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h3 style="font-size: 2em; font-weight: 700; margin-bottom: 20px; color: var(--primary-red);">The 17-Step Attraction Framework</h3>
+                <p style="font-size: 1.1em; line-height: 1.6; opacity: 0.9; margin-bottom: 30px;">
+                    Master the complete system that teaches you how to draw women to YOU through authentic confidence, genuine connection, and natural attraction.
+                </p>
+                
+                <div style="border-top: 1px solid var(--medium-gray); padding-top: 30px; margin-top: 40px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 40px; text-align: left;">
+                        <div>
+                            <h4 style="color: var(--primary-red); margin-bottom: 15px; font-weight: 600;">Foundation Phase</h4>
+                            <ul style="list-style: none; line-height: 1.8; opacity: 0.8;">
+                                <li>• Inner Confidence</li>
+                                <li>• Physical Presence</li>
+                                <li>• Style Mastery</li>
+                                <li>• Body Language</li>
+                                <li>• Voice Tonality</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--primary-red); margin-bottom: 15px; font-weight: 600;">Connection Phase</h4>
+                            <ul style="list-style: none; line-height: 1.8; opacity: 0.8;">
+                                <li>• Eye Contact Mastery</li>
+                                <li>• Observation Skills</li>
+                                <li>• Conversation Flow</li>
+                                <li>• Name Psychology</li>
+                                <li>• Active Listening</li>
+                                <li>• Compelling Stories</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--primary-red); margin-bottom: 15px; font-weight: 600;">Attraction & Development</h4>
+                            <ul style="list-style: none; line-height: 1.8; opacity: 0.8;">
+                                <li>• Emotional Intelligence</li>
+                                <li>• Strategic Scarcity</li>
+                                <li>• Perfect Exits</li>
+                                <li>• Peak Endings</li>
+                                <li>• Follow-Up Mastery</li>
+                                <li>• Relationship Building</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; padding-top: 30px; border-top: 1px solid var(--medium-gray);">
+                        <p style="opacity: 0.7; font-size: 0.95em; margin-bottom: 15px;">
+                            True attraction comes from authenticity, confidence, and genuine connection.
+                        </p>
+                        <p style="opacity: 0.6; font-size: 0.9em;">
+                            © 2024 The 17-Step Attraction Framework | Designed for genuine transformation and lasting success
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        });
+        
+        // Framework Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const target = document.getElementById(this.dataset.target);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Active Navigation highlighting
+        const sections = document.querySelectorAll('[id^="step"]');
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= sectionTop - 300) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.target === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Smooth scrolling for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
